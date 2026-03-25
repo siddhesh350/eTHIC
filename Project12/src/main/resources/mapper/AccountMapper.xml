@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+<mapper namespace="com.ethic.controller.mapper.AccountMapper">
+
+    <insert id="insertAccount" parameterType="com.ethic.controller.model.Account">
+        INSERT INTO account12(acc_no, name, balance)
+        VALUES (#{acc_no}, #{name}, #{balance})
+    </insert>
+    
+    <select id="fetchData" parameterType="int" resultType="com.ethic.controller.model.Account">
+    
+    select * from account12 where acc_no =#{id}
+    </select>
+<!--
+    <select id="getStudentById" parameterType="int" resultType="Student">
+        SELECT * FROM student WHERE id = #{id}
+    </select>-->
+
+</mapper>
